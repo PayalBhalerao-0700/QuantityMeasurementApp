@@ -1,92 +1,81 @@
 package com.apps.quntitymeasurement;
 
-import java.util.Objects;
 import java.util.Scanner;
 
 /**
  * Hello world!
  *
  */
-
+ 
+/**
+ * UC1: Feet Measurement Equality
+ * Accepts user input and checks equality of two feet measurements.
+ */
 public class QuantityMeasurementApp {
-
-    /**
-     * Immutable value object representing a measurement in feet.
-     */
-    public static final class Feet {
+ 
+    // Inner class to represent Feet measurement
+    public static class Feet {
+ 
         private final double value;
-
+ 
         public Feet(double value) {
-            if (Double.isNaN(value) || Double.isInfinite(value)) {
-                throw new IllegalArgumentException("Feet value must be a finite number.");
-            }
-            // Normalize -0.0 to 0.0
-            this.value = (value == 0.0) ? 0.0 : value;
+            this.value = value;
         }
-
-        public double getValue() {
-            return value;
-        }
-
+ 
         @Override
         public boolean equals(Object obj) {
+ 
             if (this == obj) return true;
+ 
             if (obj == null || getClass() != obj.getClass()) return false;
+ 
             Feet other = (Feet) obj;
+ 
             return Double.compare(this.value, other.value) == 0;
         }
-
+ 
         @Override
         public int hashCode() {
-            return Objects.hash(value);
-        }
-
-        @Override
-        public String toString() {
-            return value + " ft";
+            return Double.hashCode(value);
         }
     }
-
-    /**
-     * Reads a double value from user with validation.
-     */
-    private static Feet readFeet(Scanner sc, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-
-            // If next token isn't a number, consume it and prompt again
-            if (!sc.hasNextDouble()) {
-                String bad = sc.next();
-                System.out.println("Invalid input '" + bad + "'. Please enter a numeric value (example: 1.0).");
-                continue;
-            }
-
-            double value = sc.nextDouble();
-
-            // Validate finite number
-            if (Double.isNaN(value) || Double.isInfinite(value)) {
-                System.out.println("Value must be a finite number. Try again.");
-                continue;
-            }
-
-            return new Feet(value);
-        }
-    }
-
+ 
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-
-            System.out.println("=== UC1: Feet Measurement Equality ===");
-
-            Feet f1 = readFeet(sc, "Enter first value in feet: ");
-            Feet f2 = readFeet(sc, "Enter second value in feet: ");
-
-            boolean result = f1.equals(f2);
-
-            System.out.println("-------------------------------------");
-            System.out.println("Value 1: " + f1);
-            System.out.println("Value 2: " + f2);
-            System.out.println("Equal?  " + result);
+ 
+        Scanner scanner = new Scanner(System.in);
+ 
+        double value1 = 0;
+        double value2 = 0;
+ 
+        try {
+            // Taking first input
+            System.out.print("Enter first value in feet: ");
+            if (scanner.hasNextDouble()) {
+                value1 = scanner.nextDouble();
+            } else {
+                System.out.println("Invalid input! Please enter a numeric value.");
+                return;
+            }
+ 
+            // Taking second input
+            System.out.print("Enter second value in feet: ");
+            if (scanner.hasNextDouble()) {
+                value2 = scanner.nextDouble();
+            } else {
+                System.out.println("Invalid input! Please enter a numeric value.");
+                return;
+            }
+ 
+            Feet feet1 = new Feet(value1);
+            Feet feet2 = new Feet(value2);
+ 
+            boolean result = feet1.equals(feet2);
+ 
+            System.out.println("\nResult: Equal (" + result + ")");
+ 
+        } finally {
+            scanner.close();
         }
     }
 }
+ 
