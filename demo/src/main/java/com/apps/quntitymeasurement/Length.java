@@ -3,11 +3,16 @@ package com.apps.quntitymeasurement;
 public class Length {
     private final double value;
     private final LengthUnit unit;
- 
+private static final double EPSILON = 0.0001;
+
     public enum LengthUnit {
         FEET(12.0),
-        INCHES(1.0);
- 
+        INCHES(1.0),
+        YARDS(36.0),
+        CENTIMETERS(0.393701);
+
+        
+
         private final double conversionFactor;
  
         LengthUnit(double conversionFactor) {
@@ -46,7 +51,7 @@ public class Length {
         {
             throw new IllegalArgumentException("Cannot compare with null Length");
         }
-        return Double.compare(this.convertToBaseUnit(), thatLength.convertToBaseUnit()) == 0;
+        return Math.abs(this.convertToBaseUnit() - thatLength.convertToBaseUnit()) < EPSILON;
     }
  
     //overriding equals method
