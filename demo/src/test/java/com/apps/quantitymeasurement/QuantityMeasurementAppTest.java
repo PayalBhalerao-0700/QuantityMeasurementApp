@@ -404,4 +404,110 @@ public class QuantityMeasurementAppTest {
         Length actualLengthInInches = lengthInFeet.convertTo(LengthUnit.INCHES);
         assertTrue(Math.abs(actualLengthInInches.getValue() - expectedLengthInInches.getValue()) < 0.01);
     }
+    // UC6 => Add two Lengths
+    @Test
+    public void testAddition_SameUnit_FeetPlusFeet() {
+        Length length1 = new Length(2.0, LengthUnit.FEET);
+        Length length2 = new Length(3.0, LengthUnit.FEET);
+        Length expectedSum = new Length(5.0, LengthUnit.FEET);
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_SameUnit_InchesPlusInches() {
+        Length length1 = new Length(2.0, LengthUnit.INCHES);
+        Length length2 = new Length(3.0, LengthUnit.INCHES);
+        Length expectedSum = new Length(5.0, LengthUnit.INCHES);
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_CrossUnit_FeetPlusInches() {
+        Length length1 = new Length(1.0, LengthUnit.FEET);
+        Length length2 = new Length(12.0, LengthUnit.INCHES);
+        Length expectedSum = new Length(2.0, LengthUnit.FEET); // 1 foot + 12 inches = 2 feet
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_CrossUnit_InchesPlusFeet() {
+        Length length1 = new Length(12.0, LengthUnit.INCHES);
+        Length length2 = new Length(1.0, LengthUnit.FEET);
+        Length expectedSum = new Length(24.0, LengthUnit.INCHES); // 12 inches + 1 foot = 24 inches
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_CrossUnit_YardsPlusFeet() {
+        Length length1 = new Length(1.0, LengthUnit.YARDS);
+        Length length2 = new Length(3.0, LengthUnit.FEET);
+        Length expectedSum = new Length(2.0, LengthUnit.YARDS); // 1 yard + 3 feet = 2 yards
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_CrossUnit_CentimetersPlusInches() {
+        Length length1 = new Length(2.54, LengthUnit.CENTIMETERS);
+        Length length2 = new Length(1.0, LengthUnit.INCHES);
+        Length expectedSum = new Length(5.08, LengthUnit.CENTIMETERS); // 2.54 cm + 1 inch = 5.08 cm
+        assertTrue(length1.add(length2).equals(expectedSum));
+ 
+    }
+ 
+    @Test
+    public void testAddition_Commutativity() {
+        Length length1 = new Length(1.0, LengthUnit.FEET);
+        Length length2 = new Length(12.0, LengthUnit.INCHES);
+        assertTrue(length1.add(length2).equals(length2.add(length1)));
+    }
+ 
+    @Test
+    public void testAddition_WithZero() {
+        Length length1 = new Length(5.0, LengthUnit.FEET);
+        Length zeroLength = new Length(0.0, LengthUnit.FEET);
+        assertTrue(length1.add(zeroLength).equals(length1));
+    }
+ 
+    @Test
+    public void testAddition_NegativeValues() {
+        Length length1 = new Length(5.0, LengthUnit.FEET);
+        Length negativeLength = new Length(-2.0, LengthUnit.FEET);
+        Length expectedSum = new Length(3.0, LengthUnit.FEET);
+        assertTrue(length1.add(negativeLength).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_NullSecondOperand() {
+        Length length1 = new Length(5.0, LengthUnit.FEET);
+        try {
+            length1.add(null);
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains("Cannot add null Length"));
+        }
+    }
+ 
+    @Test
+    public void testAddition_LargeValues() {
+        Length length1 = new Length(1e6, LengthUnit.FEET);
+        Length length2 = new Length(1e6, LengthUnit.FEET);
+        Length expectedSum = new Length(2e6, LengthUnit.FEET);
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
+ 
+    @Test
+    public void testAddition_PrecisionTolerance() {
+        Length length1 = new Length(1.0, LengthUnit.FEET);
+        Length length2 = new Length(12.0, LengthUnit.INCHES);
+        Length expectedSum = new Length(2.0, LengthUnit.FEET); // 1 foot + 12 inches = 2 feet
+        Length actualSum = length1.add(length2);
+        assertTrue(Math.abs(actualSum.getValue() - expectedSum.getValue()) < 0.01);
+    }
+ 
+    @Test
+    public void testAddition_SmallValues() {
+        Length length1 = new Length(0.001, LengthUnit.FEET);
+        Length length2 = new Length(0.012, LengthUnit.INCHES);
+        Length expectedSum = new Length(0.002, LengthUnit.FEET); // 0.001 feet + 0.012 inches ≈ 0.002 feet
+        assertTrue(length1.add(length2).equals(expectedSum));
+    }
 }

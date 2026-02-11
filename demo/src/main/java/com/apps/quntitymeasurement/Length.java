@@ -72,7 +72,19 @@ public class Length {
         }
         return Math.abs(this.convertToBaseUnit() - thatLength.convertToBaseUnit()) < EPSILON;
     }
- 
+    //method to add two Lengths and return result in unit of first Length
+    public Length add(Length thatLength)
+    {
+        if(thatLength == null)
+        {
+            throw new IllegalArgumentException("Cannot add null Length");
+        }
+        double thisValueInBaseUnit = this.convertToBaseUnit();
+        double thatValueInBaseUnit = thatLength.convertToBaseUnit();
+        double sumInBaseUnit = thisValueInBaseUnit + thatValueInBaseUnit;
+        double sumInThisUnit = sumInBaseUnit / this.unit.getConversionFactor();
+        return new Length(round(sumInThisUnit), this.unit);
+    }
     //overriding equals method
     @Override
     public boolean equals(Object obj)

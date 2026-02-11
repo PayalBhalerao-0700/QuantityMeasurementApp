@@ -70,7 +70,16 @@ public class QuantityMeasurementApp {
         Length tempLength = new Length(value, fromUnit);
         return tempLength.convertTo(toUnit);
     }
+ //demonstrate addition of lengths
+    public static void demonstrateLengthAddition(Scanner scanner) {
+        Length length1 = readLength(scanner);
+        Length length2 = readLength(scanner);
  
+        Length sumLength = length1.add(length2);
+        System.out.println("Input: Quantity 1: " + length1.getValue() + " " + length1.getUnit().name().toLowerCase() +
+                ", Quantity 2: " + length2.getValue() + " " + length2.getUnit().name().toLowerCase());
+        System.out.println("\nOutput: Sum: " + sumLength.getValue() + " " + sumLength.getUnit().name().toLowerCase());
+    }
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         try (scanner) {
@@ -80,9 +89,13 @@ public class QuantityMeasurementApp {
             // demonstrateLengthComparison(scanner);
  
             //Demonstrate Length conversion
-            System.out.println("\nDemonstrating Length Conversion:");
-            Length convertedLength = demonstrateLengthConversion(scanner);
-            System.out.println("Converted Length: " + convertedLength.getValue() + " " + convertedLength.getUnit().name().toLowerCase());
+            // System.out.println("\nDemonstrating Length Conversion:");
+            // Length convertedLength = demonstrateLengthConversion(scanner);
+            // System.out.println("Converted Length: " + convertedLength.getValue() + " " + convertedLength.getUnit().name().toLowerCase());
+            
+            //Demonstrate Length addition
+            System.out.println("\nDemonstrating Length Addition:");
+            demonstrateLengthAddition(scanner);
         } finally {
             scanner.close();
         }
