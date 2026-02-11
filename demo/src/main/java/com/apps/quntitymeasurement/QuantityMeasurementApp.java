@@ -80,6 +80,24 @@ public class QuantityMeasurementApp {
                 ", Quantity 2: " + length2.getValue() + " " + length2.getUnit().name().toLowerCase());
         System.out.println("\nOutput: Sum: " + sumLength.getValue() + " " + sumLength.getUnit().name().toLowerCase());
     }
+    public static Length demonstrateLengthAdditionWithTargetUnit(Scanner scanner) {
+        Length length1 = readLength(scanner);
+        Length length2 = readLength(scanner);
+
+        System.out.print("Enter target length unit (INCHES, FEET, YARDS, CENTIMETERS): ");
+        String unitInput = scanner.next().toUpperCase();
+        LengthUnit unit;
+        try {
+            unit = LengthUnit.valueOf(unitInput);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid length unit");
+        }
+        LengthUnit targetUnit = unit; // Default target unit for addition result
+
+        System.out.println("Input: Quantity 1: " + length1.getValue() + " " + length1.getUnit().name().toLowerCase() +
+                ", Quantity 2: " + length2.getValue() + " " + length2.getUnit().name().toLowerCase());
+        return length1.add(length2, targetUnit);
+    }
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         try (scanner) {
@@ -96,6 +114,11 @@ public class QuantityMeasurementApp {
             //Demonstrate Length addition
             System.out.println("\nDemonstrating Length Addition:");
             demonstrateLengthAddition(scanner);
+
+            //Demonstrate Length addition with target unit
+            System.out.println("\nDemonstrating Length Addition with Target Unit:");
+            Length result = demonstrateLengthAdditionWithTargetUnit(scanner);
+            System.out.println("Result: " + result.getValue() + " " + result.getUnit().name().toLowerCase());
         } finally {
             scanner.close();
         }

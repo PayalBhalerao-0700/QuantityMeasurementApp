@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.055" tests="37" errors="0" skipped="0" failures="0">
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.068" tests="67" errors="0" skipped="0" failures="0">
   <properties>
     <property name="java.specification.version" value="22"/>
     <property name="sun.cpu.isalist" value="amd64"/>
@@ -15,7 +15,7 @@
     <property name="user.country" value="IN"/>
     <property name="sun.java.launcher" value="SUN_STANDARD"/>
     <property name="sun.boot.library.path" value="C:\Users\PA20552594\Downloads\openjdk-22.0.1_windows-x64_bin\jdk-22.0.1\bin"/>
-    <property name="sun.java.command" value="C:\Users\PA2055~1\AppData\Local\Temp\surefire12154388672081794973\surefirebooter4541109627641130788.jar C:\Users\PA20552594\AppData\Local\Temp\surefire12154388672081794973 2026-02-04T15-20-44_444-jvmRun1 surefire7687146872477770600tmp surefire_08466497980679644344tmp"/>
+    <property name="sun.java.command" value="C:\Users\PA2055~1\AppData\Local\Temp\surefire17044918635744973578\surefirebooter7882032180240182627.jar C:\Users\PA20552594\AppData\Local\Temp\surefire17044918635744973578 2026-02-11T17-27-18_503-jvmRun1 surefire7137526749942583531tmp surefire_01445644306587029229tmp"/>
     <property name="jdk.debug" value="release"/>
     <property name="test" value="com.apps.quantitymeasurement.QuantityMeasurementAppTest"/>
     <property name="surefire.test.class.path" value="C:\Users\PA20552594\Desktop\Java\QuantityMeasurmentApp\demo\target\test-classes;C:\Users\PA20552594\Desktop\Java\QuantityMeasurmentApp\demo\target\classes;C:\Users\PA20552594\.m2\repository\junit\junit\4.11\junit-4.11.jar;C:\Users\PA20552594\.m2\repository\org\hamcrest\hamcrest-core\1.3\hamcrest-core-1.3.jar;"/>
@@ -31,7 +31,7 @@
     <property name="line.separator" value="&#10;"/>
     <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
     <property name="java.specification.name" value="Java Platform API Specification"/>
-    <property name="surefire.real.class.path" value="C:\Users\PA2055~1\AppData\Local\Temp\surefire12154388672081794973\surefirebooter4541109627641130788.jar"/>
+    <property name="surefire.real.class.path" value="C:\Users\PA2055~1\AppData\Local\Temp\surefire17044918635744973578\surefirebooter7882032180240182627.jar"/>
     <property name="user.script" value=""/>
     <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
     <property name="java.runtime.version" value="22.0.1+8-16"/>
@@ -60,41 +60,71 @@
     <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
     <property name="java.class.version" value="66.0"/>
   </properties>
-  <testcase name="testEquality_InchToInch_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.005"/>
+  <testcase name="testConversion_FeetToYards" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.006"/>
+  <testcase name="testEquality_YardToFeet_NonEquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_NegativeValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_CrossUnit_CentimetersPlusInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_CentimetersToInches_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_FeetToYard_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_PrecisionTolerance" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_InchToInch_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_AllUnits_ComplexScenario" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_CentimetersNullComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_LargeValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="shouldAnswerWithTrue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testFeetEquality_DifferentClass2" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_InvalidUnit_Throws" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_NullTargetUnit" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_NullSecondOperand" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_FeetInchesComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_ZeroValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_PrecisionCheck" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
   <testcase name="testEquality_CentimetersSameReference" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_YardToFeet_NotEquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_SmallValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_CrossUnit_InchesPlusFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardWithNullUnit" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardToInches_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testInchesEquality_SameReferance" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
-  <testcase name="testFeetEquality_SameReferance" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_NegativeValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardToFeet_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_CentimetersWithNullUnit" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testIncesEquality_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testInchesEquality_DifferentClass" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_CentimeterToInches_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testInchesEquality_NullComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
+  <testcase name="testEquality_CentimetersWithNullUnit" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.004"/>
+  <testcase name="testAddition_CrossUnit_FeetPlusInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_FeetPlusInches_ToFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_RoundTrip_PreservesValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_CentimetersToFeet_NonEquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_SameUnit_InchesPlusInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_NegativeValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_InchesPlusCentimeters_ToCentimeters" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_InchesToCentimeters" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_InchesToYard_EquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_CentimeterToFeet_NonEquivalentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardSameReference" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_FeetToFeet_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
+  <testcase name="testAddition_Commutativity" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_Commutativity" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_FeetToFeet_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_LargeValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_YardsToFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_YardsPlusFeet_ToYards" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_NullSecondOperand" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardToYard_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testInchesEquality_DifferentClass2" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testFeetEquality_DifferentClass" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testFeetEquality_DifferentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_PrecisionTolerance" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_YardToYard_DifferentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_FeetToInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_MultiUnit_TransitiveProperty" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testFeetEquality_NullComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_FeetToYard_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
-  <testcase name="testFeetEquality_SameValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_SmallValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_YardNullComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_ZeroValues" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_InchesToYards" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_FeetIneuality" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_NullComparison" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testIncesEquality_DifferentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_YardToYard_differentValue" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
-  <testcase name="testEquality_CrossUnitInequality" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.001"/>
+  <testcase name="testAdditionWithTargetUnit_FeetPlusInches_ToInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_FeetPlusCentimeters_ToInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_InchesToFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAdditionWithTargetUnit_DifferentUnits_ToYards" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testEquality_CrossUnitInequality" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_CrossUnit_YardsPlusFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_SameUnit_FeetPlusFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0.009"/>
+  <testcase name="testAdditionWithTargetUnit_YardsPlusFeet_ToFeet" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_CentimetersToInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_NaNOrInfinite_Throws" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testAddition_WithZero" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
   <testcase name="testEquality_InchesIneuality" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
+  <testcase name="testConversion_YardsToInches" classname="com.apps.quantitymeasurement.QuantityMeasurementAppTest" time="0"/>
 </testsuite>

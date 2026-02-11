@@ -43,10 +43,10 @@ public class Length {
         return this.value * this.unit.getConversionFactor();
     }
  
-    //round to 2 decimal places
+    //round to 4 decimal places
     private static double round (double value)
     {
-        return Math.round(value * 100.0) / 100.0;
+        return Math.round(value * 10000.0) / 10000.0;
     }
  
     //Method to convert Length to another unit
@@ -84,6 +84,21 @@ public class Length {
         double sumInBaseUnit = thisValueInBaseUnit + thatValueInBaseUnit;
         double sumInThisUnit = sumInBaseUnit / this.unit.getConversionFactor();
         return new Length(round(sumInThisUnit), this.unit);
+    }
+    //UC7 - Method to add two Lengths and return the result in a specified target unit
+    public Length add(Length thatLength, LengthUnit targetUnit)
+    {
+        if(thatLength == null)
+        {
+            throw new IllegalArgumentException("Cannot add null Length");
+        }
+        if(targetUnit == null)
+        {
+            throw new IllegalArgumentException("Target unit cannot be null");
+        }
+        double valueInBaseUnit = this.convertToBaseUnit() + thatLength.convertToBaseUnit();
+        double convertedValue = valueInBaseUnit / targetUnit.getConversionFactor();
+        return new Length(round(convertedValue), targetUnit);
     }
     //overriding equals method
     @Override
