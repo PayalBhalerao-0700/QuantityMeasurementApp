@@ -1,92 +1,91 @@
 package com.apps.quntitymeasurement;
-
-import java.util.Objects;
+ 
 import java.util.Scanner;
-
+ 
+import com.apps.quntitymeasurement.Length.LengthUnit;
+ 
 /**
  * Hello world!
  *
  */
-
 public class QuantityMeasurementApp {
-
-    /**
-     * Immutable value object representing a measurement in feet.
-     */
-    public static final class Feet {
-        private final double value;
-
-        public Feet(double value) {
-            if (Double.isNaN(value) || Double.isInfinite(value)) {
-                throw new IllegalArgumentException("Feet value must be a finite number.");
-            }
-            // Normalize -0.0 to 0.0
-            this.value = (value == 0.0) ? 0.0 : value;
-        }
-
-        public double getValue() {
-            return value;
-        }
-
-        @Override
-        public boolean equals(Object obj) {
-            if (this == obj) return true;
-            if (obj == null || getClass() != obj.getClass()) return false;
-            Feet other = (Feet) obj;
-            return Double.compare(this.value, other.value) == 0;
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(value);
-        }
-
-        @Override
-        public String toString() {
-            return value + " ft";
-        }
+    // Inner class to represent Feet measurement
+ 
+    // Length equality demonstration
+    public static boolean demonstrateLengthEquality(Length length1, Length length2) {
+        return length1.equals(length2);
     }
-
-    /**
-     * Reads a double value from user with validation.
-     */
-    private static Feet readFeet(Scanner sc, String prompt) {
-        while (true) {
-            System.out.print(prompt);
-
-            // If next token isn't a number, consume it and prompt again
-            if (!sc.hasNextDouble()) {
-                String bad = sc.next();
-                System.out.println("Invalid input '" + bad + "'. Please enter a numeric value (example: 1.0).");
-                continue;
-            }
-
-            double value = sc.nextDouble();
-
-            // Validate finite number
-            if (Double.isNaN(value) || Double.isInfinite(value)) {
-                System.out.println("Value must be a finite number. Try again.");
-                continue;
-            }
-
-            return new Feet(value);
+ 
+ 
+    //Helper method to read Length from user input
+ 
+    private static Length readLength(Scanner scanner) {
+        System.out.print("Enter length value: ");
+        double value = scanner.nextDouble();
+ 
+        System.out.print("Enter length unit (INCHES, FEET, YARDS, CENTIMETERS): ");
+        String unitInput = scanner.next().toUpperCase();
+        LengthUnit unit;
+        try {
+            unit = LengthUnit.valueOf(unitInput);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid length unit");
         }
+ 
+        return new Length(value, unit);
+ 
     }
-
+ 
+    public static void demonstrateLengthComparison(Scanner scanner) {
+        Length length1 = readLength(scanner);
+        Length length2 = readLength(scanner);
+ 
+        System.out.println("Input: Quantity 1: " + length1.getValue() + " " + length1.getUnit().name().toLowerCase() +
+                ", Quantity 2: " + length2.getValue() + " " + length2.getUnit().name().toLowerCase());
+        System.out.println("\nOutput: Equal (" + demonstrateLengthEquality(length1, length2) + ")");
+    }
+ 
+    public static Length demonstrateLengthConversion(Scanner scanner) {
+        System.out.print("Enter length value: ");
+        double value = scanner.nextDouble();
+ 
+        System.out.print("Enter length unit (INCHES, FEET, YARDS, CENTIMETERS): ");
+        String fromUnitInput = scanner.next().toUpperCase();
+        LengthUnit fromUnit;
+        try {
+            fromUnit = LengthUnit.valueOf(fromUnitInput);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid length unit");
+        }
+ 
+        System.out.print("Enter target length unit (INCHES, FEET, YARDS, CENTIMETERS): ");
+        String toUnitInput = scanner.next().toUpperCase();
+        LengthUnit toUnit;
+        try {
+            toUnit = LengthUnit.valueOf(toUnitInput);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("Invalid length unit");
+        }
+ 
+        Length tempLength = new Length(value, fromUnit);
+        return tempLength.convertTo(toUnit);
+    }
+ 
     public static void main(String[] args) {
-        try (Scanner sc = new Scanner(System.in)) {
-
-            System.out.println("=== UC1: Feet Measurement Equality ===");
-
-            Feet f1 = readFeet(sc, "Enter first value in feet: ");
-            Feet f2 = readFeet(sc, "Enter second value in feet: ");
-
-            boolean result = f1.equals(f2);
-
-            System.out.println("-------------------------------------");
-            System.out.println("Value 1: " + f1);
-            System.out.println("Value 2: " + f2);
-            System.out.println("Equal?  " + result);
+        Scanner scanner = new Scanner(System.in);
+        try (scanner) {
+            //Demonstrate Length comparison
+ 
+            // System.out.println("\nDemonstrating Length Comparison:");
+            // demonstrateLengthComparison(scanner);
+ 
+            //Demonstrate Length conversion
+            System.out.println("\nDemonstrating Length Conversion:");
+            Length convertedLength = demonstrateLengthConversion(scanner);
+            System.out.println("Converted Length: " + convertedLength.getValue() + " " + convertedLength.getUnit().name().toLowerCase());
+        } finally {
+            scanner.close();
         }
     }
 }
+ 
